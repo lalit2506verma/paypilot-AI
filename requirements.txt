@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+streamlit
+sqlalchemy
+pydantic
+python-dotenv
+requests
+pytest
+httpx

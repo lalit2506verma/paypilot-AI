@@ -1,0 +1,27 @@
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Testing cache
+.pytest_cache/
+.coverage
+
+# Database and runtime files
+*.db
+*.sqlite3
+data/runtime/
+
+# Private business data
+data/uploads/
+
+# Operating system
+.DS_Store
