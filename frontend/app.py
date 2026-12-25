@@ -23,7 +23,7 @@ try:
 
     st.success("Backend connected successfully")
 
-except requests.RequestExeception:
+except requests.RequestException:
     st.error("Unable to connect to the backend")
 
 
