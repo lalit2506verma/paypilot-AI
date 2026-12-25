@@ -2,12 +2,15 @@ from fastapi import FastAPI, HTTPException
 from sqlalchemy.exc import SQLAlchemyError
 
 from backend.app.database import check_database_connection
+from backend.app.api.import_routes import router as import_router
 
 app = FastAPI(
     title = "PayPilot AI",
     description = "Intelligent Accounts Receivable Agent",
     version = "0.1.0" 
 )
+
+app.include_router(import_router)
 
 @app.get("/")
 def home():

@@ -12,6 +12,8 @@ from backend.app.schemas.import_schemas import (
     WorkbookData
 )
 
+from typing import BinaryIO
+
 
 class ExcelValidationError(ValueError):
 
@@ -219,7 +221,7 @@ def read_metadata(worksheet):
         ]) from exc
 
 
-def read_excel(file_path: str | Path) -> WorkbookData:
+def read_excel(file_path: str | Path | BinaryIO) -> WorkbookData:
 
     workbook = load_workbook(
         filename=file_path,
