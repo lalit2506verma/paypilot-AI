@@ -53,6 +53,25 @@ def validate_business_data(data: WorkbookData):
             f"Duplicate payment ID: {payment_id}"
         )
 
+    # Check repeated payment references
+    payment_references = [
+        (
+            payment.customer_id,
+            payment.payment_mode.casefold(),
+            payment.reference_number.strip().casefold()
+        )
+        for payment in data.payments
+        if payment.reference_number
+    ]
+
+    for customer_id, payment_mode, reference in find_duplicates(
+        payment_references
+    ):
+        errors.append(
+            f"Duplicate payment reference: {reference} "
+            f"for customer {customer_id}"
+        )
+
     # Create lookup dictionaries
     customers = {
         customer.customer_id: customer
