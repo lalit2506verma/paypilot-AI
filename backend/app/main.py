@@ -3,6 +3,9 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from backend.app.database import check_database_connection
 from backend.app.api.import_routes import router as import_router
+from backend.app.api.reconciliation_routes import (
+    router as reconciliation_router
+)
 
 app = FastAPI(
     title = "PayPilot AI",
@@ -11,6 +14,7 @@ app = FastAPI(
 )
 
 app.include_router(import_router)
+app.include_router(reconciliation_router)
 
 @app.get("/")
 def home():
