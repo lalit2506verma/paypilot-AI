@@ -11,3 +11,7 @@ pandas
 openpyxl
 python-multipart
 email-validator
+openai
+openai-agents
+fi-instrumentation-otel
+traceai-openai-agents
