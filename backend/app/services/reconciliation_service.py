@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 from collections import defaultdict
 from datetime import datetime, date, timezone, timedelta
 from zoneinfo import ZoneInfo
@@ -209,7 +210,9 @@ def reconcile_invoice(
 
 def get_reconciliation_report(
     db: Session,
-    now: datetime | None = None
+    now: datetime | None = None,
+    *,
+    manage_transaction: bool = True
 ):
 
     if now is None:
@@ -220,10 +223,22 @@ def get_reconciliation_report(
         ZoneInfo("Asia/Kolkata")
     ).date()
 
-    # Read a consistent SQLite snapshot
-    with db.begin():
+    # Reuse an existing transaction when required.
+    if not manage_transaction and not db.in_transaction():
 
-        db.execute(text("BEGIN"))
+        raise RuntimeError(
+            "An active database transaction is required"
+        )
+    
+    with (
+        db.begin()
+        if manage_transaction
+        else nullcontext()
+    ):
+
+        if manage_transaction:
+
+            db.execute(text("BEGIN"))
 
         customers = {
             customer.customer_id: customer

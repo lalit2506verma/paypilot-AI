@@ -42,3 +42,26 @@ class ReplyAssessment(BaseModel):
     )
 
     draft_reply: str | None
+
+
+class ReviewDecision(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True
+    )
+
+    decision: Literal[
+        "APPROVED",
+        "REJECTED"
+    ]
+
+    reviewed_by: str = Field(
+        min_length=1,
+        max_length=100
+    )
+
+    reviewer_note: str = Field(
+        min_length=1,
+        max_length=2000
+    )

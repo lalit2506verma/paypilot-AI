@@ -38,6 +38,7 @@ async def review_customer_reply(
 
     tools_called = []
     invoice_facts = None
+    payment_history = None
 
     # Capture the source data version before analysis.
     initial_facts = get_invoice_details(invoice_id)
@@ -61,11 +62,20 @@ async def review_customer_reply(
         the selected invoice, including payment dates
         and recorded, pending or reversed status."""
 
-        history = get_payment_history(invoice_id)
+        nonlocal payment_history
 
-        tools_called.append("fetch_payment_history")
+        payment_history = get_payment_history(
+            invoice_id
+        )
 
-        return json.dumps(history, default=str)
+        tools_called.append(
+            "fetch_payment_history"
+        )
+
+        return json.dumps(
+            payment_history,
+            default=str
+        )
 
     instructions = """
     You are PayPilot, an AI accounts receivable assistant
@@ -209,6 +219,7 @@ async def review_customer_reply(
     "invoice_id": invoice_id,
     "tools_called": tools_called,
     "invoice_facts": invoice_facts,
+    "payment_history": payment_history,
     "assessment": assessment.model_dump(),
     "policy_requirements": (
         review_policy["required_actions"]
