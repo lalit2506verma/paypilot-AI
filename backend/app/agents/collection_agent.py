@@ -39,6 +39,9 @@ async def review_customer_reply(
     tools_called = []
     invoice_facts = None
 
+    # Capture the source data version before analysis.
+    initial_facts = get_invoice_details(invoice_id)
+
     @function_tool(failure_error_function=None)
     def fetch_invoice_details() -> str:
         """Retrieve the selected invoice's financial
@@ -185,6 +188,16 @@ async def review_customer_reply(
     ):
         raise ValueError(
             "Agent did not investigate payment history"
+        )
+
+    if (
+        initial_facts["source_as_of"]
+        != invoice_facts["source_as_of"]
+    ):
+
+        raise ValueError(
+            "Business data changed during agent execution. "
+            "Please rerun the analysis."
         )
 
     review_policy = evaluate_review_policy(

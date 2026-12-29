@@ -3,7 +3,10 @@ import json
 
 from dotenv import load_dotenv
 
-from backend.app.database import BASE_DIR
+from backend.app.database import (
+    BASE_DIR,
+    SessionLocal
+)
 
 from backend.app.core.observability import (
     configure_tracing
@@ -11,6 +14,10 @@ from backend.app.core.observability import (
 
 from backend.app.agents.collection_agent import (
     review_customer_reply
+)
+
+from backend.app.services.review_service import (
+    create_agent_review
 )
 
 
@@ -44,8 +51,17 @@ async def main():
             customer_reply=customer_reply
         )
 
+        # Save the recommendation in SQLite.
+        with SessionLocal() as db:
+
+            saved_review = create_agent_review(
+                db=db,
+                customer_reply=customer_reply,
+                result=result
+            )
+
         print(json.dumps(
-            result,
+            saved_review,
             indent=4,
             default=str
         ))
